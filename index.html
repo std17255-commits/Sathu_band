@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บันทึกไซส์เสื้อวง</title>
+    <style>
+        body { font-family: 'Tahoma', sans-serif; background: #000; color: #fff; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .form-box { background: #1a1a1a; padding: 40px; border-radius: 15px; border: 2px solid #ff3e3e; width: 100%; max-width: 350px; box-shadow: 0 0 20px rgba(255, 62, 62, 0.3); }
+        h2 { text-align: center; color: #ff3e3e; text-transform: uppercase; margin-bottom: 25px; }
+        label { display: block; margin-top: 15px; font-size: 14px; color: #888; }
+        input, select { width: 100%; padding: 12px; margin-top: 5px; border-radius: 5px; border: 1px solid #333; background: #222; color: #fff; box-sizing: border-box; }
+        button { width: 100%; padding: 15px; margin-top: 30px; border: none; border-radius: 5px; background: #ff3e3e; color: #fff; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        button:hover { background: #cc0000; transform: scale(1.02); }
+        button:disabled { background: #555; cursor: not-allowed; }
+        #msg { text-align: center; margin-top: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="form-box">
+    <h2>🤘Sathu Band Shirt Order</h2>
+    <form id="shirtForm">
+        <label>ชื่อเล่น</label>
+        <input type="text" name="name" placeholder="ระบุชื่อของคุณ" required>
+
+        
+
+        <label>ไซส์เสื้อ</label>
+        <select name="size">
+            <option value="M">M (36")</option>
+            <option value="L">L (40")</option>
+            <option value="XL">XL (44")</option>
+            <option value="2XL">2XL (48")</option>
+            <option value="3XL">3XL (52")</option>
+        </select>
+        <p style="font-size: 12px; color: #aaa; margin-top: 5px;">
+    * หมายเหตุ: ความยาวรอบอกควรเผื่อไว้ประมาณ 1-2 นิ้ว เพื่อความสบายในการสวมใส่ และเพื่อให้เสื้อไม่คับเกินไป
+</p>
+
+        <button type="submit" id="submitBtn">บันทึกข้อมูล</button>
+    </form>
+    <div id="msg"></div>
+</div>
+
+<script>
+    // ลิงก์ของคุณที่ส่งมา ผมใส่ให้แล้วครับ
+    const scriptURL = 'https://script.google.com/macros/s/AKfycby3DOvqnlNlaPQWm8kUwjRwASF9HS9432p6zMsmo2MWbBEMpc_TsaRwhmTJyBKsB2Jc/exec';
+    const form = document.getElementById('shirtForm');
+    const btn = document.getElementById('submitBtn');
+    const msg = document.getElementById('msg');
+
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        btn.disabled = true;
+        msg.innerHTML = "กำลังส่งข้อมูล...";
+        msg.style.color = "yellow";
+
+        fetch(scriptURL, { method: 'POST', body: new FormData(form), mode: 'no-cors'})
+            .then(response => {
+                msg.innerHTML = "สำเร็จ! ข้อมูลถูกบันทึกแล้ว";
+                msg.style.color = "#00ff00";
+                form.reset();
+                btn.disabled = false;
+            })
+            .catch(error => {
+                msg.innerHTML = "เกิดข้อผิดพลาด กรุณาลองใหม่";
+                msg.style.color = "#ff0000";
+                btn.disabled = false;
+            });
+    });
+</script>
+
+</body>
+</html>
